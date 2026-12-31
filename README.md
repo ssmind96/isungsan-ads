@@ -94,7 +94,7 @@ isungsan-ads/
 | `title` | String | 배너의 제목 또는 설명 (베너에 링크가 있을 시 링크의 제목으로 표시 됨) | `"영혼사랑축제"` |
 | `image` | String | 배너 이미지의 CDN URL (banners 폴더에 파일을 올리고 해당 이름으로 설정) | `"https://cdn.jsdelivr.net/gh/ssmind96/isungsan-ads@main/banners/2025SoulLove.png"` |
 | `bgColor` | String | 배너 배경색 (rgb 형식) | `"#EEEEEE"` |
-| `link` | String | 배너 클릭 시 이동할 URL (비어있으면 클릭 불가) | `"https://example.com"` 또는 `""` |
+| `link` | String | 배너 클릭 시 이동할 URL. http://, https:// 및 app:// 지원 (비어있으면 클릭 불가) | `"https://example.com"`, `"app://directions/sungsan-parking"` 또는 `""` |
 | `startDate` | String | 배너 노출 시작일 (YYYYMMDD 형식) | `"20250101"` |
 | `endDate` | String | 배너 노출 종료일 (YYYYMMDD 형식) | `"20251231"` |
 
@@ -236,3 +236,9 @@ isungsan-ads/
 - `reservationUrl`: 이전 앱과의 호환용 필드입니다. 예약이면 `actionUrl`과 같게 저장하고 구매이면 빈 문자열로 저장합니다. 기존 JSON·캐시에 새 필드가 없으면 이전 예약 주소를 그대로 읽습니다. 명시적으로 비운 `actionUrl`은 이전 주소로 되돌아가지 않습니다.
 
 앱 하단의 네 번째 버튼은 유형에 따라 예약 또는 구매로 표시하고, 주소가 있으면 앱 내 웹뷰로 엽니다. 새 버튼 표시 동작은 앱 새 빌드에 포함됩니다.
+
+### 배너에서 앱 화면 열기
+
+연결 주소에 `app://directions/sungsan-parking`을 입력하면 지원되는 앱에서 성산주차장 상세 화면을 엽니다. `app://directions`는 찾아오시는 길 목록, `app://bible`은 성경, `app://hymns`는 찬송, `app://settings`는 설정으로 연결됩니다. 앱 링크 기능이 포함된 앱을 배포한 후 배너 주소를 적용하세요.
+
+`app://`는 배너 연결 주소에만 허용합니다. 이미지 주소와 성도의 기업의 웹사이트·예약·구매 주소는 기존대로 http:// 또는 https://를 사용합니다.

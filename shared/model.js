@@ -72,7 +72,10 @@ export function validateAssets(assets) {
       if (field === 'link' && banner[field] === '') continue;
       let url;
       try { url = new URL(banner[field]); } catch { throw new Error('올바른 이미지 및 연결 주소를 입력해 주세요.'); }
-      if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) throw new Error('주소는 http 또는 https로 시작해야 합니다.');
+      const appLink = field === 'link' && url.protocol === 'app:' && /^app:\/\//i.test(banner[field].trim()) && url.hostname && !url.port;
+      if ((!['https:', 'http:'].includes(url.protocol) && !appLink) || url.username || url.password) {
+        throw new Error(field === 'link' ? '연결 주소는 http://, https:// 또는 app://로 시작해야 합니다.' : '이미지 주소는 http 또는 https로 시작해야 합니다.');
+      }
     }
     if (!validDate(banner.startDate) || !validDate(banner.endDate) || banner.startDate > banner.endDate) throw new Error('노출 기간을 확인해 주세요. 종료일은 시작일 이후여야 합니다.');
   }

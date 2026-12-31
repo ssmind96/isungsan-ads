@@ -1,5 +1,5 @@
 import { authServer } from './config.js';
-import { cdnBase, imagePath, imageExtension, maxImageBytes, validateAssets, managedImages, normalizeBusinessCategory, getBusinessAction } from '../shared/model.js?v=action-type-1';
+import { cdnBase, imagePath, imageExtension, maxImageBytes, validateAssets, managedImages, normalizeBusinessCategory, getBusinessAction } from '../shared/model.js?v=banner-app-links-1';
 
 const element = id => document.getElementById(id);
 const state = { businessDraftUploads: new Map(), businessDraftVersion: 0, businessDraftBusy: false, section: 'banner', view: 'list', assets: null, head: '', files: [], uploads: new Map(), deletions: new Set(), dirty: false, busy: false, editing: null, preview: null };

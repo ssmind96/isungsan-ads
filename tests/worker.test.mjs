@@ -79,6 +79,7 @@ test('stale changes are rejected before creating any Git objects', async () => {
 test('save creates one commit and updates the branch without forcing', async () => {
   const originalFetch = globalThis.fetch;
   const mutations = [];
+  const banner = { title: 'Parking', order: 1, image: 'https://example.com/parking.png', bgColor: '#EEEEEE', link: 'app://directions/sungsan-parking', startDate: '20270101', endDate: '20991231' };
   globalThis.fetch = async (url, options) => {
     if (options.method !== 'GET') {
       const body = JSON.parse(options.body);
@@ -95,12 +96,13 @@ test('save creates one commit and updates the branch without forcing', async () 
   };
   try {
     const session = await seal({ kind: 'session', token: 'test', exp: Date.now() + 60000 }, env);
-    const response = await worker.fetch(new Request('https://auth.example/api/save', { method: 'POST', headers: { Origin: origin, Authorization: `Bearer ${session}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ head: 'head', assets: { banners: [], retained: true }, uploads: [], deletions: [] }) }), env);
+    const response = await worker.fetch(new Request('https://auth.example/api/save', { method: 'POST', headers: { Origin: origin, Authorization: `Bearer ${session}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ head: 'head', assets: { banners: [banner], retained: true }, uploads: [], deletions: [] }) }), env);
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), { head: 'updated-commit' });
     assert.equal(mutations.length, 3);
     assert.equal(mutations[0].body.base_tree, 'tree');
     assert.equal(JSON.parse(mutations[0].body.tree[0].content).retained, true);
+    assert.equal(JSON.parse(mutations[0].body.tree[0].content).banners[0].link, banner.link, 'app:// link survives server validation and Git serialization');
     assert.deepEqual(mutations[1].body.parents, ['head']);
     assert.equal(mutations[2].method, 'PATCH');
     assert.deepEqual(mutations[2].body, { sha: 'updated-commit', force: false });

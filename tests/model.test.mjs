@@ -34,6 +34,17 @@ test('assets preserve extra application fields while rejecting invalid values', 
   assert.throws(() => validateAssets({ banners: [{ ...banner(), order: -1 }] }));
 });
 
+test('banner destinations accept app links while images and business URLs remain web-only', () => {
+  for (const link of ['', 'http://example.com', 'https://example.com', 'app://directions/sungsan-parking', 'app://bible', 'app://settings']) {
+    assert.doesNotThrow(() => validateAssets({ banners: [{ ...banner(), link }] }), link);
+  }
+  for (const link of ['app://', 'app:/directions/sungsan-parking', 'app://user:password@settings', 'app://directions:80/sungsan-parking', 'javascript:alert(1)', 'file:///private/data', 'not a URL']) {
+    assert.throws(() => validateAssets({ banners: [{ ...banner(), link }] }), undefined, link);
+  }
+  assert.throws(() => validateAssets({ banners: [{ ...banner(), image: 'app://directions/sungsan-parking' }] }));
+  assert.throws(() => getBusinessAction({ actionType: 'reservation', actionUrl: 'app://directions/sungsan-parking' }));
+});
+
 test('only repository banner paths can be changed', () => {
   assert.equal(imagePath(cdnBase + '../assets.json'), null);
   assert.equal(imagePath(cdnBase + 'banners/example.svg'), null);
