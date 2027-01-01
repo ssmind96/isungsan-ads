@@ -233,7 +233,22 @@ function renderBusinesses() {
   if (!container.childElementCount) container.append(node('div', 'empty', '표시할 기업이 없습니다.'));
 }
 function businessPreviews() {
-  element('business-previews').replaceChildren(...businessImageUrls().map(url => image(url, '기업 이미지')));
+  const container = element('business-image-rows');
+  const rows = [...container.children].filter(row => row.querySelector('input').value.trim());
+  element('business-previews').replaceChildren(...rows.map((row, index) => {
+    const card = node('div', 'business-image-preview');
+    card.append(image(row.querySelector('input').value.trim(), `기업 이미지 ${index + 1}`));
+    const cover = button(index === 0 ? '대표 이미지' : '대표로 설정', () => {
+      if (index === 0) return;
+      container.insertBefore(row, container.firstElementChild);
+      updateBusinessImageRows();
+      element('business-previews').querySelector('button')?.focus();
+    }, { className: 'business-cover' });
+    cover.setAttribute('aria-pressed', String(index === 0));
+    cover.setAttribute('aria-label', index === 0 ? `이미지 ${index + 1}, 대표 이미지` : `이미지 ${index + 1} 대표로 설정`);
+    card.append(cover);
+    return card;
+  }));
 }
 function updatePhoneRows() {
   const rows = [...element('business-phones').children];

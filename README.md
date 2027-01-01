@@ -180,7 +180,7 @@ isungsan-ads/
 ```
 
 - `id`: 변경하지 않는 고유 ID, `order`: 표시 순서. 새 기업은 관리 화면에서 UUID를 자동으로 만듭니다.
-- `images`: 표시 순서대로 나열한 이미지 URL. 저장소 파일은 `businesses/`에 보관합니다. `phones`, `websites`, `images`는 정보가 없으면 빈 배열, `description`, `address`는 빈 문자열입니다.
+- `images`: 표시 순서대로 나열한 이미지 URL. 첫 번째가 목록의 대표 이미지이며, 관리 화면의 ‘대표로 설정’은 해당 사진을 맨 앞으로 옮깁니다. 앱 상세에서는 대표 사진부터 모든 이미지를 슬라이드로 보여줍니다. 저장소 파일은 `businesses/`에 보관합니다. `phones`, `websites`, `images`는 정보가 없으면 빈 배열, `description`, `address`는 빈 문자열입니다.
 - 상세 화면 상단에는 기업명을 표시하고, 본문 → 이미지 → 전화번호별 복사 행 → 주소 복사 행 순서로 배치합니다. 하단에는 전화·지도·홈페이지·예약 버튼을 고정하고 정보가 없는 버튼은 비활성화합니다. 전화번호가 하나면 바로 `tel:`로 연결하고, 여러 개면 번호 목록 다이얼로그에서 선택합니다. 홈페이지와 예약 페이지는 앱 내 웹뷰로 엽니다.
 - 예약·구매 연결은 `actionType`과 `actionUrl`로 관리합니다. `reservationUrl`은 이전 앱과의 호환을 위한 예약 전용 필드입니다. 원본에서 예약용으로 명시된 다인양과 선물세트 QR(904)만 최초 예약 URL을 지정했고, 나머지는 비웠습니다. 원본 추적을 위한 `sourceUrl`은 JSON에 유지하지만 관리 페이지 입력 항목은 제거했습니다.
 - 지도는 `maps/business.html`에서 기존 네이버 지도 공개 JS 키와 Geocoder를 사용해 주소를 좌표로 변환하고, 기업명·주소와 마커를 표시합니다. 하단의 네이버 지도 앱 버튼은 같은 좌표와 기업명을 `nmap://place`로 전달합니다. 좌표를 찾지 못하면 재시도 및 주소 검색을 제공하고 임의의 위치에 마커를 표시하지 않습니다. 네이버 지도 앱이 없으면 네이버 웹 지도로 연결합니다. API 연동 방식은 [네이버 지도 Geocoder 예제](https://navermaps.github.io/maps.js.ncp/docs/tutorial-3-geocoder-geocoding.example.html)와 [URL Scheme 문서](https://guide.ncloud-docs.com/docs/maps-url-scheme)를 따릅니다.
