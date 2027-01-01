@@ -71,6 +71,15 @@
       "startDate": "20261231",
       "endDate": "20270630",
       "order": 8
+    },
+    {
+      "title": "2027 아브라함의 복을 누리는 해",
+      "image": "https://cdn.jsdelivr.net/gh/ssmind96/isungsan-ads@main/banners/d00f0e3e-deeb-44a2-9338-793f4122c856.png",
+      "link": "",
+      "bgColor": "#eeeeee",
+      "startDate": "20270101",
+      "endDate": "20271231",
+      "order": 9
     }
   ]
 }
