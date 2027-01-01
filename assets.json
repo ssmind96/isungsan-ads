@@ -1,11 +1,20 @@
 {
   "banners": [
     {
+      "title": "2027 아브라함의 복을 누리는 해",
+      "image": "https://cdn.jsdelivr.net/gh/ssmind96/isungsan-ads@main/banners/d00f0e3e-deeb-44a2-9338-793f4122c856.png",
+      "link": "",
+      "bgColor": "#eeeeee",
+      "startDate": "20270101",
+      "endDate": "20271231",
+      "order": 1
+    },
+    {
       "title": "2027표어",
       "image": "https://cdn.jsdelivr.net/gh/ssmind96/isungsan-ads@main/banners/336c3416-2816-4a5a-8d2c-44c943c0cd1f.webp",
       "link": "",
       "bgColor": "#eeeeee",
-      "startDate": "20261231",
+      "startDate": "20261230",
       "endDate": "20271231",
       "order": 7
     },
@@ -17,15 +26,6 @@
       "startDate": "20261231",
       "endDate": "20270630",
       "order": 8
-    },
-    {
-      "title": "2027 아브라함의 복을 누리는 해",
-      "image": "https://cdn.jsdelivr.net/gh/ssmind96/isungsan-ads@main/banners/d00f0e3e-deeb-44a2-9338-793f4122c856.png",
-      "link": "",
-      "bgColor": "#eeeeee",
-      "startDate": "20270101",
-      "endDate": "20271231",
-      "order": 1
     }
   ]
 }
